@@ -2,6 +2,12 @@
 
 This log records meaningful changes to the research workspace and methodology. It is not a substitute for Git history.
 
+## 2026-11-29 — Provisional methodology simplification (`taqrib-oriented-v2`)
+
+- Added DEC-011 and `RESEARCH_PROTOCOL.md` §5.4 to make the thesis core a compact comparison of the Stage 2 AraBERTv02 ESA anchor, the simple graph-feature MLP, and the predesignated directed TC-GNN.
+- Set three-class editorial shift Macro-F1 as the provisional primary learned endpoint; rank MAE, rank QWK, and three-tier Macro-F1 are secondary.
+- Kept completed results unchanged and classified the already-inspected test comparisons as exploratory for this reframed question. No model was trained, rerun, or rescored; supervisor review remains pending.
+
 ## 2026-11-06 — Initial research workspace
 
 - Established the repository as an exploratory research development workspace.

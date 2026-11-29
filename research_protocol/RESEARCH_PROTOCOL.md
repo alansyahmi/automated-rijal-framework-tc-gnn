@@ -67,6 +67,19 @@ Do not treat these questions as approved replacements for PO1–PO3. Map each qu
 | **PO2** | RQ3 | **Track L:** Audited Sanad KG (`chrono_pruned`: 42,011 → 37,364) + Stage 3 TC-GNN (`G0–G4d`) | P4.2 (`run_stage3_tc_gnn_benchmarks_v3.py`), P5 (`Exp D`: `G4` vs `G2b` & `G0`, plus edge/class homophily) | 5-seed mean metrics + paired bootstrap ($B = 2{,}000$), explicit `G4` vs `G2b` 1-hop baseline comparison, homophily/heterophily diagnostics, `score_G_estimate` (`source = model_estimate` only where *Taḥrīr* is missing/abstained) |
 | **PO3 (Opt A)** | RQ1, RQ4 | **Track R + L:** `B → B+E₁ → B+E₁+E₂` + *al-Kāshif* (`1616`) external validation | P2, P3 (`build_kashif_validation_v1.py`), P5 (`Exp A–D`, E₁ weight sensitivity) | Per-layer Δ & missingness audit, E₁ sensitivity table, convergent 3-tier Macro-F1 / κ / Spearman vs *al-Kāshif* reported on both full linked set and non-verbatim subset, `FINAL_LAYERED_RIJAL_SCORES_8827_V3.csv` |
 
+### 5.4 Provisional methodology simplification for current thesis work
+
+**Status:** Adopted provisionally for current work; discuss with the supervisor before treating it as the final approved scope. This narrows the thesis narrative and future analysis. It does not rewrite completed runs, targets, splits, or saved results.
+
+**Core learned question:** Does the predesignated directed, chronology-pruned Sanad GNN improve prediction of *Taḥrīr* editorial changes over an ESA text model and a simple graph-feature model?
+
+- **Primary learned endpoint:** three-class `shift_macro_f1` (upgrade, unchanged, downgrade) on the clean cohort. **Secondary outcomes:** rank MAE, rank QWK, and three-tier Macro-F1. Report active-only shift Macro-F1 as supplementary because it excludes the unchanged class.
+- **Core Stage 2 comparison:** `M0_Identity_Baseline` and `M2b_TFIDF_Full_HistGBDT` as reference baselines; `M3b_AraBERTv02_Full_DualHead` as the text ESA anchor. Keep five-fold out-of-fold feature generation for Stage 3.
+- **Core Stage 3 comparison:** `G0_Stage2_AraBERT_NoGraph` as the text-only anchor, `G2b_Sem_Plus_SanadStruct_MLP` as the simple graph-feature baseline, and the already-designated `G4a_Directed_TC_GNN_Sanad` as the primary GNN. Keep the existing split, five-seed protocol, and paired comparisons for these prespecified contrasts.
+- **Supplementary analyses:** retain the other Stage 2 and Stage 3 variants, the name-stripped ablation, E₁ sensitivity settings, subgroup/showcase analyses, and MPS backend engineering in the results record or appendix. Do not use their test scores to promote a new primary model.
+- **Track R and external comparison:** keep `B → B+E₁ → B+E₁+E₂` as the deterministic scoring and provenance contribution. Present the overlap-controlled *al-Kāshif* comparison as supporting agreement with another scholarly source, not as an absolute ground-truth test.
+- **Interpretation of existing results:** test results for the completed model battery have already been inspected. Treat the current comparisons as exploratory for this reframed question; do not retune or select models on the same test split. A confirmatory claim under the narrowed protocol requires a genuinely untouched evaluation cohort.
+
 ## 6. Scope boundaries
 
 - Focus on narrator-level computational analysis, not automatic authentication of complete hadith.
