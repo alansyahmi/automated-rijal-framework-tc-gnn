@@ -493,7 +493,19 @@ def main() -> None:
         help="When to call torch.mps.empty_cache() during AraBERT training: after every optimizer step "
         "(default, the setting that fixed the 4GB OOM) or only at the end of each epoch (faster). Results are the same.",
     )
+    parser.add_argument("--max-defence", action="store_true", help="Use validated Configuration D and isolated outputs.")
     args = parser.parse_args()
+    layered_csv = LAYERED_WIDE
+    if args.max_defence:
+        from experiments.max_defence_config import LAYERED_WIDE as canonical_wide, validate
+        validate()
+        layered_csv = canonical_wide
+        if args.out_dir == DEFAULT_OUT_DIR:
+            args.out_dir = ROOT / "results/max_defence/stage2"
+        if args.out_dir.resolve() == DEFAULT_OUT_DIR.resolve():
+            parser.error("Max-Defence must not overwrite historical outputs")
+        if args.out_dir.exists() and any(args.out_dir.iterdir()) and not args.resume:
+            parser.error("Nonempty Max-Defence output directory; use --resume or a new directory")
 
     t0 = time.time()
     set_seed(SEED)
@@ -510,7 +522,7 @@ def main() -> None:
     with TASK_A_V14.open(encoding="utf-8-sig") as f:
         v14_spans = {r["entry_id"]: r["first_complete_target_span_exact"] for r in csv.DictReader(f)}
 
-    data = load_v3_stage2_inputs()
+    data = load_v3_stage2_inputs(layered_csv=layered_csv)
     all_rows = data["all_rows"]
     statuses_e2 = data["statuses_e2"]
     idx_train = data["idx_train"]
@@ -1033,12 +1045,13 @@ def main() -> None:
 
     manifest_files = [comp_csv, per_cls_csv, fg_csv, pred_csv, oof_csv, report_md]
     manifest = {
+        "research_configuration": "max-defence" if args.max_defence else "historical-v3",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "script": to_posix_relative(Path(__file__), ROOT),
         "elapsed_sec": round(time.time() - t0, 2),
         "inputs": {
             "layer_rules_v3.json": {"path": to_posix_relative(LAYER_RULES, ROOT), "sha256": sha256_text_normalized(LAYER_RULES)},
-            "LAYERED_SCORES_WIDE_V3.csv": {"path": to_posix_relative(LAYERED_WIDE, ROOT), "sha256": sha256_text_normalized(LAYERED_WIDE)},
+            "LAYERED_SCORES_WIDE_V3.csv": {"path": to_posix_relative(layered_csv, ROOT), "sha256": sha256_text_normalized(layered_csv)},
             "TAQRIB_V2_MASTER_NODES_8827.csv": {"path": to_posix_relative(MASTER_NODES, ROOT), "sha256": sha256_text_normalized(MASTER_NODES)},
         },
         "clean_split_counts": {"train": int(len(idx_train)), "val": int(len(idx_val)), "test": int(len(idx_test)), "observed_first_grade": int(len(idx_first_grade))},
