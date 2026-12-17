@@ -1,0 +1,137 @@
+{
+  "frozen_vs_A": {
+    "changed": {},
+    "by_split": {},
+    "rank_status_split_gate": true
+  },
+  "A_vs_B": {
+    "changed": {
+      "score_E1": 140,
+      "score_E2": 121,
+      "delta_E1": 140,
+      "delta_E2": 19
+    },
+    "by_split": {
+      "test:score_E1": 17,
+      "test:score_E2": 14,
+      "test:delta_E1": 17,
+      "train:score_E1": 100,
+      "train:score_E2": 86,
+      "train:delta_E1": 100,
+      "val:score_E1": 23,
+      "val:score_E2": 21,
+      "val:delta_E1": 23,
+      "train:delta_E2": 14,
+      "val:delta_E2": 2,
+      "test:delta_E2": 3
+    },
+    "rank_status_split_gate": true
+  },
+  "A_vs_C": {
+    "changed": {
+      "score_B": 6796,
+      "score_E1": 6796,
+      "score_E2": 7011,
+      "delta_E2": 3051
+    },
+    "by_split": {
+      "train:score_B": 4753,
+      "train:score_E1": 4753,
+      "train:score_E2": 4757,
+      "train:delta_E2": 2137,
+      "val:score_B": 1020,
+      "val:score_E1": 1020,
+      "val:score_E2": 1020,
+      "val:delta_E2": 458,
+      "excluded_unranked:score_E2": 214,
+      "test:score_B": 1020,
+      "test:score_E1": 1020,
+      "test:score_E2": 1020,
+      "test:delta_E2": 456,
+      "excluded_unranked:score_B": 3,
+      "excluded_unranked:score_E1": 3
+    },
+    "rank_status_split_gate": true
+  },
+  "B_vs_D": {
+    "changed": {
+      "score_B": 6796,
+      "score_E1": 6796,
+      "score_E2": 7011,
+      "delta_E2": 3051
+    },
+    "by_split": {
+      "train:score_B": 4753,
+      "train:score_E1": 4753,
+      "train:score_E2": 4757,
+      "train:delta_E2": 2137,
+      "val:score_B": 1020,
+      "val:score_E1": 1020,
+      "val:score_E2": 1020,
+      "val:delta_E2": 458,
+      "excluded_unranked:score_E2": 214,
+      "test:score_B": 1020,
+      "test:score_E1": 1020,
+      "test:score_E2": 1020,
+      "test:delta_E2": 456,
+      "excluded_unranked:score_B": 3,
+      "excluded_unranked:score_E1": 3
+    },
+    "rank_status_split_gate": true
+  },
+  "C_vs_D": {
+    "changed": {
+      "score_E1": 140,
+      "score_E2": 121,
+      "delta_E1": 140,
+      "delta_E2": 19
+    },
+    "by_split": {
+      "test:score_E1": 17,
+      "test:score_E2": 14,
+      "test:delta_E1": 17,
+      "train:score_E1": 100,
+      "train:score_E2": 86,
+      "train:delta_E1": 100,
+      "val:score_E1": 23,
+      "val:score_E2": 21,
+      "val:delta_E1": 23,
+      "train:delta_E2": 14,
+      "val:delta_E2": 2,
+      "test:delta_E2": 3
+    },
+    "rank_status_split_gate": true
+  },
+  "A_vs_D": {
+    "changed": {
+      "score_B": 6796,
+      "score_E1": 6796,
+      "score_E2": 7011,
+      "delta_E2": 3051,
+      "delta_E1": 140
+    },
+    "by_split": {
+      "train:score_B": 4753,
+      "train:score_E1": 4753,
+      "train:score_E2": 4757,
+      "train:delta_E2": 2137,
+      "val:score_B": 1020,
+      "val:score_E1": 1020,
+      "val:score_E2": 1020,
+      "val:delta_E2": 458,
+      "excluded_unranked:score_E2": 214,
+      "test:score_B": 1020,
+      "test:score_E1": 1020,
+      "test:score_E2": 1020,
+      "test:delta_E2": 456,
+      "test:delta_E1": 17,
+      "train:delta_E1": 100,
+      "val:delta_E1": 23,
+      "excluded_unranked:score_B": 3,
+      "excluded_unranked:score_E1": 3
+    },
+    "rank_status_split_gate": true
+  },
+  "D_nonzero_e1": 0,
+  "warning": "Passing rank/status checks is necessary but not sufficient: separately verify actual ESA/GNN features, target arrays, provenance, and metric definitions. This audit does not evaluate model performance."
+}

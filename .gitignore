@@ -1,5 +1,6 @@
 # Raw datasets: ignore by default
 data/1_raw/*
+venv
 
 # Keep the Shamela narrator metadata dataset
 !data/1_raw/Shamela4_Full_DB/
