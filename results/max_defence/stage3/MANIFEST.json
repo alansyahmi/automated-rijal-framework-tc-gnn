@@ -1,0 +1,119 @@
+{
+  "research_configuration": "max-defence",
+  "generated_utc": "2026-12-17T18:25:16.185596+00:00",
+  "script": "experiments/run_stage3_tc_gnn_benchmarks_v3.py",
+  "elapsed_sec": 3101.93,
+  "inputs": {
+    "layer_rules_v3.json": {
+      "path": "dataset_discovery/target_feasibility/layer_rules_v3.json",
+      "sha256": "876ba31e00f1c42c9d29d84332eabab4074746ec31f09fef5e0106cd71643055"
+    },
+    "LAYERED_SCORES_WIDE_V3.csv": {
+      "path": "results/max_defence_e1_audit/D/LAYERED_SCORES_WIDE_V3.csv",
+      "sha256": "779757ad43497c2a459ad705d93e3d4db9f327b7d4b69873bd54d4f6e02f3840"
+    },
+    "STAGE2_OOF_ESA_FEATURES_8827_V3.csv": {
+      "path": "results/max_defence/stage2/STAGE2_OOF_ESA_FEATURES_8827_V3.csv",
+      "sha256": "3173b154a39253699bdd5896b1440732fabbf33f389bffd296e99a71d05bc399"
+    },
+    "TAQRIB_V2_MASTER_NODES_8827.csv": {
+      "path": "data/2_interim/rijal_fyp_modelling_pipeline/taqrib_v2_master_dataset_2026-11-20/TAQRIB_V2_MASTER_NODES_8827.csv",
+      "sha256": "d304ec0deb8c2ba22b6116f778971b2a2c331f0c171b0905fb3e36ef2bbabf1f"
+    },
+    "TAQRIB_V2_GRAPH_EDGES.csv": {
+      "path": "data/2_interim/rijal_fyp_modelling_pipeline/taqrib_v2_master_dataset_2026-11-20/TAQRIB_V2_GRAPH_EDGES.csv",
+      "sha256": "fb183e514b818e0b5cce282b5191f9b4c7fb02123cabdc149b5b4cd8511a87b4"
+    }
+  },
+  "chrono_sanad_kept_edges": 37364,
+  "chrono_sanad_pruned_edges": 4647,
+  "determinism_check": {
+    "device": "cpu",
+    "backend": "mps_native",
+    "seed": 42,
+    "run_sha256": [
+      "b5caeed8f21a74ed0a2fa9ee6f48c1191b31f26e87b0f9104efc89627a816f77",
+      "b5caeed8f21a74ed0a2fa9ee6f48c1191b31f26e87b0f9104efc89627a816f77",
+      "b5caeed8f21a74ed0a2fa9ee6f48c1191b31f26e87b0f9104efc89627a816f77"
+    ],
+    "all_3_bit_exact": true,
+    "max_abs_rank_exp_diff": 0.0
+  },
+  "homophily": {
+    "chrono_sanad_12rank": {
+      "n_labeled_edges": 24278,
+      "edge_homophily": 0.2725,
+      "class_homophily": 0.0474
+    },
+    "chrono_sanad_3tier": {
+      "n_labeled_edges": 24278,
+      "edge_homophily": 0.5316,
+      "class_homophily": 0.1477
+    },
+    "unpruned_sanad_12rank": {
+      "n_labeled_edges": 27290,
+      "edge_homophily": 0.2679,
+      "class_homophily": 0.0441
+    },
+    "unpruned_sanad_3tier": {
+      "n_labeled_edges": 27290,
+      "edge_homophily": 0.5272,
+      "class_homophily": 0.1446
+    }
+  },
+  "gate_logs": {
+    "G1_GraphOnly_NoText": {
+      "g_fwd_connected": 0.522,
+      "g_fwd_isolated": 0.4902,
+      "g_rev_connected": 0.5012,
+      "g_rev_isolated": 0.4885
+    },
+    "G4a_Directed_TC_GNN_Sanad": {
+      "g_fwd_connected": 0.4876,
+      "g_fwd_isolated": 0.5006,
+      "g_rev_connected": 0.4845,
+      "g_rev_isolated": 0.5011
+    },
+    "G4b_Directed_TC_GNN_UnprunedSanad": {
+      "g_fwd_connected": 0.4841,
+      "g_fwd_isolated": 0.4958,
+      "g_rev_connected": 0.4828,
+      "g_rev_isolated": 0.4966
+    },
+    "G4c_MV_TC_GNN_Sanad_Plus_kNN": {
+      "g_fwd_connected": 0.4841,
+      "g_fwd_isolated": 0.4996,
+      "g_rev_connected": 0.4829,
+      "g_rev_isolated": 0.4963,
+      "g_knn_all": 0.5141
+    },
+    "G4d_Directed_TC_GNN_Consolidated": {
+      "g_fwd_connected": 0.4869,
+      "g_fwd_isolated": 0.4968,
+      "g_rev_connected": 0.4849,
+      "g_rev_isolated": 0.4962
+    }
+  },
+  "files": {
+    "STAGE3_MODEL_COMPARISON_5SEED_V3.csv": {
+      "sha256": "5f80a362688af48bd47d5b8b26942032cdd20bab4fe89f6c7d411fce495e02c9",
+      "bytes": 11482
+    },
+    "STAGE3_SUBGROUP_AND_SIGNIFICANCE_V3.csv": {
+      "sha256": "a22b28df6a221c0b3d166423475e4294cbb5bae4e75cd0783abfffac333972e4",
+      "bytes": 6355
+    },
+    "STAGE3_TEST_PREDICTIONS_V3.csv": {
+      "sha256": "e96b346d5f585159fec466ebfad440288fa32dbc57c362e355b88091dbee43be",
+      "bytes": 244357
+    },
+    "STAGE3_TC_GNN_OUTPUTS_8827_V3.csv": {
+      "sha256": "6d0983fb7d43a734deeaa31844c587003c92239f07d6ea198c950d907296f97e",
+      "bytes": 1726495
+    },
+    "STAGE3_RESULTS_SUMMARY_V3.md": {
+      "sha256": "7e857f32c87e6a565762bd184870ba0c46449bc7ecf716558f1a6cbfebf6bb05",
+      "bytes": 2802
+    }
+  }
+}
