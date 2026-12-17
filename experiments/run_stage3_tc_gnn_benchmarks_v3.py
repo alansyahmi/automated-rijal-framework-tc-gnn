@@ -588,7 +588,27 @@ def main() -> None:
     parser.add_argument("--max-epochs", type=int, default=200)
     parser.add_argument("--patience", type=int, default=30)
     parser.add_argument("--resume", action="store_true", help="Resume from per-model 5-seed checkpoints inside out-dir.")
+    parser.add_argument("--max-defence", action="store_true", help="Use validated Configuration D and isolated outputs.")
     args = parser.parse_args()
+    layered_csv = LAYERED_WIDE
+    if args.max_defence:
+        from experiments.max_defence_config import LAYERED_WIDE as canonical_wide, validate
+        validate()
+        layered_csv = canonical_wide
+        if args.out_dir == DEFAULT_OUT_DIR:
+            args.out_dir = ROOT / "results/max_defence/stage3"
+        if args.out_dir.resolve() == DEFAULT_OUT_DIR.resolve():
+            parser.error("Max-Defence must not overwrite historical outputs")
+        if args.out_dir.exists() and any(args.out_dir.iterdir()) and not args.resume:
+            parser.error("Nonempty Max-Defence output directory; use --resume or a new directory")
+        if args.stage2_dir == DEFAULT_STAGE2_DIR:
+            args.stage2_dir = ROOT / "results/max_defence/stage2"
+        stage2_manifest = json.loads((args.stage2_dir / "MANIFEST.json").read_text(encoding="utf-8"))
+        if stage2_manifest.get("research_configuration") != "max-defence" or stage2_manifest["inputs"]["LAYERED_SCORES_WIDE_V3.csv"]["sha256"] != sha256_text_normalized(layered_csv):
+            parser.error("Stage 2 manifest does not match Max-Defence dataset")
+        oof_name = "STAGE2_OOF_ESA_FEATURES_8827_V3.csv"
+        if sha256_text_normalized(args.stage2_dir / oof_name) != stage2_manifest["files"][oof_name]["sha256"]:
+            parser.error("Stage 2 OOF checksum mismatch")
 
     t0 = time.time()
     torch.use_deterministic_algorithms(True, warn_only=True)
@@ -609,7 +629,7 @@ def main() -> None:
     with stage2_oof.open(encoding="utf-8-sig") as f:
         oof_rows = list(csv.DictReader(f))
 
-    data = load_v3_stage2_inputs()
+    data = load_v3_stage2_inputs(layered_csv=layered_csv)
     node_rows = data["all_rows"]
     layered_by_id = data["layered_by_id"]
     statuses_e2 = data["statuses_e2"]
@@ -910,7 +930,7 @@ def main() -> None:
             rexp = float(fp["rank_exp"][i])
             rdisc = int(np.clip(np.rint(rexp), 1, 12))
             sp = fp["shift_probs"][i]
-            g_01, g_100 = rank_to_0_1(rexp), rank_to_0_100(rexp)
+            g_01, g_100 = (rank_to_0_1(rexp, "linear_v1"), rank_to_0_100(rexp, "linear_v1")) if args.max_defence else (rank_to_0_1(rexp), rank_to_0_100(rexp))
 
             sb_rk = lrow["rank_B"].strip()
             sb_100 = lrow["score_B"].strip()
@@ -919,6 +939,9 @@ def main() -> None:
             e2_100 = lrow["score_E2"].strip()
             e2_01 = f"{float(e2_100)/100.0:.4f}" if e2_100 else ""
             st_e2 = lrow["status_E2"].strip()
+
+            if args.max_defence and st_e2 in {"missing", "abstained", "suspect_alignment"}:
+                e2_rk = e2_100 = e2_01 = ""
 
             needs_estimate = st_e2 in {"missing", "abstained", "suspect_alignment"} or not e2_rk
             if needs_estimate:
@@ -992,12 +1015,13 @@ def main() -> None:
 
     manifest_files = [comp_csv, sig_csv, pred_csv, out_csv, report_md]
     manifest = {
+        "research_configuration": "max-defence" if args.max_defence else "historical-v3",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "script": to_posix_relative(Path(__file__), ROOT),
         "elapsed_sec": round(time.time() - t0, 2),
         "inputs": {
             "layer_rules_v3.json": {"path": to_posix_relative(LAYER_RULES, ROOT), "sha256": sha256_text_normalized(LAYER_RULES)},
-            "LAYERED_SCORES_WIDE_V3.csv": {"path": to_posix_relative(LAYERED_WIDE, ROOT), "sha256": sha256_text_normalized(LAYERED_WIDE)},
+            "LAYERED_SCORES_WIDE_V3.csv": {"path": to_posix_relative(layered_csv, ROOT), "sha256": sha256_text_normalized(layered_csv)},
             "STAGE2_OOF_ESA_FEATURES_8827_V3.csv": {"path": to_posix_relative(stage2_oof, ROOT), "sha256": sha256_text_normalized(stage2_oof)},
             "TAQRIB_V2_MASTER_NODES_8827.csv": {"path": to_posix_relative(MASTER_NODES, ROOT), "sha256": sha256_text_normalized(MASTER_NODES)},
             "TAQRIB_V2_GRAPH_EDGES.csv": {"path": to_posix_relative(GRAPH_EDGES, ROOT), "sha256": sha256_text_normalized(GRAPH_EDGES)},
