@@ -35,17 +35,27 @@ def validate():
         rows = list(csv.DictReader(f))
     require(len(rows) == len({r["entry_id"] for r in rows}) == 8827, "Unexpected roster")
     pairs = {"B": 0, "E2": 0}
+    fallback_ids = []
     for r in rows:
         require(not r["delta_E1"] or abs(float(r["delta_E1"])) < 1e-9, "Active E1 adjustment")
         for layer in pairs:
             rank, score = r["rank_"+layer], r["score_"+layer]
+            # Legacy builder carries baseline score for missing Tahrir evidence.
+            # It is a fallback, never an observed reference or training target.
+            if layer == "E2" and not rank and score and r["status_E2"] == "missing":
+                require(bool(r["score_B"]) and abs(float(score)-float(r["score_B"])) < 1e-9
+                        and bool(r["delta_E2"]) and abs(float(r["delta_E2"])) < 1e-9,
+                        f"Invalid missing-reference fallback: {r['entry_id']}")
+                fallback_ids.append(r["entry_id"])
+                continue
             require(bool(rank) == bool(score), f"Unpaired rank/score: {r['entry_id']} {layer}")
             if rank:
                 k = int(rank)
                 require(1 <= k <= 12 and abs(float(score) - (12-k)*100/11) <= 0.001,
                         f"Nonlinear score: {r['entry_id']} {layer}")
                 pairs[layer] += 1
-    return {"canonical_path": str(LAYERED_WIDE.relative_to(ROOT)), "sha256": EXPECTED_WIDE_SHA,
+    require(len(fallback_ids) == 5, "Unexpected missing-reference fallback count")
+    return {"missing_reference_fallback_ids": fallback_ids, "canonical_path": str(LAYERED_WIDE.relative_to(ROOT)), "sha256": EXPECTED_WIDE_SHA,
             "rows": len(rows), "paired_scores": pairs, "rank_scale": RANK_SCALE, "e1_preset": E1_PRESET}
 
 if __name__ == "__main__":
