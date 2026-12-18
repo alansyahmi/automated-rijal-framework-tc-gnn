@@ -37,3 +37,7 @@ On 343 records marked observed_dissent, upgrade recall was 61.90% for AraBERT an
 See [protocol](../research_protocol/MAX_DEFENCE_PROTOCOL.md), [core summary](max_defence/CORE_SUMMARY.json), [ESA report](max_defence/stage2/STAGE2_RESULTS_SUMMARY_V3.md), [GNN report](max_defence/stage3/STAGE3_RESULTS_SUMMARY_V3.md) and [canonical manifest](max_defence_e1_audit/D/MANIFEST.json).
 
 The freeze preserves the existing model configuration and outputs. Future experiments should be recorded separately from this evidence snapshot.
+
+## Writing guide
+
+Use the [locked research narrative](../research_protocol/RESEARCH_NARRATIVE.md) for the thesis, poster and defence.
