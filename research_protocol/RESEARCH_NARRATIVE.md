@@ -1,4 +1,6 @@
-# Research narrative and scope
+# A Multimodal Framework for Quantifying Narrator Reliability Assessments in ʿIlm ar-Rijāl Using Evaluative Stance Analysis and Graph Neural Networks
+
+## Research narrative and scope
 
 Status: Locked for thesis, poster and defence writing on 18 December 2026. This records the student-selected narrative for the frozen Max-Defence experiments. Revised objectives remain subject to supervisor confirmation.
 
