@@ -3,7 +3,7 @@
 **Status:** Student-selected working scope, pending supervisor confirmation of revised objectives. Evidence snapshot: commit `902a4db`. This document supersedes the historical protocol for Max-Defence working deliverables only.
 
 ## Title
-A Multi-Modal Framework for Quantifying Narrator Reliability in ʿIlm ar-Rijāl Using Evaluative Stance and Graph Neural Networks
+A Multimodal Framework for Quantifying Narrator Reliability Assessments in ʿIlm ar-Rijāl Using Evaluative Stance Analysis and Graph Neural Networks
 
 ## Objectives and questions
 
