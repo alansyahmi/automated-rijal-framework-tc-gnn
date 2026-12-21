@@ -1,4 +1,13 @@
-# A Multi-Modal Framework for Quantifying Narrator Reliability in *ʿIlm ar-Rijāl* Using Evaluative Stance and Graph Neural Networks
+# A Multimodal Framework for Quantifying Narrator Reliability Assessments in ʿIlm ar-Rijāl Using Evaluative Stance Analysis and Graph Neural Networks
+
+## Supervisor review
+
+[Research narrative](research_protocol/RESEARCH_NARRATIVE.md) · [Objectives and protocol](research_protocol/MAX_DEFENCE_PROTOCOL.md) · [Freeze record](results/MAX_DEFENCE_FREEZE_2026_12_18.md)
+
+The December 2026 study uses the linear rank scale with manual numerical adjustments disabled. The title and revised objectives await supervisor confirmation. The sections below document the earlier architecture and scoring experiments. Use the linked protocol for the final research configuration and results.
+
+## Historical documentation
+
 
 **Repository:** `alansyahmi/automated-rijal-framework-tc-gnn` (`taqrib-oriented-v2` / v3 layered architecture)
 
