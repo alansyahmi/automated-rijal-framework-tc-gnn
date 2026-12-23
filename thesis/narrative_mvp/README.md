@@ -1,5 +1,7 @@
 # Thesis Narrative MVP
 
+> **Status / Supersession Note (18 December 2026):** This folder is preserved as the pre-freeze narrative draft. For thesis, poster, and defence writing, the superseding canonical narrative is [RESEARCH_NARRATIVE.md](../../research_protocol/RESEARCH_NARRATIVE.md) and [MAX_DEFENCE_PROTOCOL.md](../../research_protocol/MAX_DEFENCE_PROTOCOL.md).
+
 **Status:** Narrative draft compared with the supplied proposal, FYP1 revised edition, and FYP2 report v5. Slide order now follows the FYP2 report's seven main chapters.
 
 This folder develops a short, coherent account of the FYP before the final report and presentation are expanded. The controlling thesis title remains unchanged:

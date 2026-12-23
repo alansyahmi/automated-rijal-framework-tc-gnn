@@ -1,6 +1,8 @@
 # Flagship Literature Synthesis (`taqrib-oriented`)
 
-Critical comparative synthesis positioning our `taqrib-oriented` framework against the 6 flagship references registered in [FLAGSHIP_REFERENCES_REGISTER.csv](../literature/flagship_references/FLAGSHIP_REFERENCES_REGISTER.csv).
+> **Canonical Max-Defence Scope Notice:** Numerical comparisons in Section 2 are reconciled to the frozen Max-Defence evaluation (`Configuration D`, `linear_v1`, `E₁` off; clean cohort `N = 7,209`, `test = 1,077`, previously inspected split — exploratory). See [MAX_DEFENCE_PROTOCOL.md](../research_protocol/MAX_DEFENCE_PROTOCOL.md) and [MAX_DEFENCE_FREEZE_2026_12_18.md](../results/MAX_DEFENCE_FREEZE_2026_12_18.md).
+
+Critical comparative synthesis positioning our framework against the 6 flagship references registered in [FLAGSHIP_REFERENCES_REGISTER.csv](../literature/flagship_references/FLAGSHIP_REFERENCES_REGISTER.csv).
 
 ---
 
@@ -17,20 +19,20 @@ Critical comparative synthesis positioning our `taqrib-oriented` framework again
 
 ---
 
-## 2. How Our `taqrib-oriented` Pipeline Extends Each Reference
+## 2. How Our Framework Extends Each Reference (Max-Defence Figures)
 
 1. **Quantifying Bilgin (2026)'s Qualitative *Taḥrīr* Critique:**
-   - We adopt Bilgin (2026)'s peer-reviewed 12-rank *Taqrīb* taxonomy directly as **Score 1**, then operationalize what Bilgin leaves qualitative: aligning **8,823 / 8,827 (99.95%)** *Taqrīb* entries with al-Arnāʾūṭ & Maʿrūf's *Taḥrīr Taqrīb al-Tahdhīb* (`8246`) to produce `7,469` scholar-verified **Score 2 targets** (`N = 7,258` both-ranked core cohort) with **zero subjective self-annotation**.
+   - We adopt Bilgin (2026)'s peer-reviewed 12-rank *Taqrīb* taxonomy directly as Baseline `B`, then operationalize what Bilgin leaves qualitative: aligning **8,823 / 8,827 (99.95%)** *Taqrīb* entries with al-Arnāʾūṭ & Maʿrūf's *Taḥrīr Taqrīb al-Tahdhīb* (`8246`) to yield `7,468` *Taḥrīr*-layer pairs (`7,209` clean model cohort; `7,210` descriptive paired comparisons) with **zero subjective self-annotation**.
 
 2. **Scaling & Upgrading Wahba et al. (2026):**
-   - Instead of a small manually compiled set, we evaluate across **`N = 7,258` narrators** (`test = 1,089`) with strict split isolation and name-stripped ablations (`M3c`).
-   - On the aligned Binary *Taʿdīl* (`1–6`) vs. *Jarḥ* (`7–12`) benchmark, our fine-tuned **Name-Stripped AraBERTv02 (`0.9036`)** and **Stage 3 TC-GNN (`0.9054–0.9073`)** exceed Wahba et al.'s `0.8889` test accuracy while also predicting full **12-rank ordinal grades (`MAE = 0.6523`, `QWK = 0.8903`)**.
+   - Instead of a small manually compiled set, we evaluate across the **`N = 7,209` clean cohort** (`test = 1,077`) with strict split isolation and name-stripped ablations (`M3c`).
+   - On the aligned Binary *Taʿdīl* (`1–6`) vs. *Jarḥ* (`7–12`) benchmark, our fine-tuned **Name-Stripped AraBERTv02 (`M3c`: `BinAcc = 0.9053`, `MAE = 0.6485`)**, **`M3b` (`BinAcc = 0.8951`, `MAE = 0.6597`, `QWK = 0.8892`)**, and **Stage 3 models (`G4a` ens `BinAcc = 0.9071`, `G4d` ens `QWK = 0.8919`, `MAE = 0.6610`)** exceed Wahba et al.'s `0.8889` test accuracy while predicting full 12-rank ordinal grades.
 
-3. **Adapting Alturayeif et al. (2024 — StanceEval) to Evaluative Shift:**
-   - We cast *Taḥrīr*'s revision relative to Ibn Ḥajar as a 3-class evaluative stance/shift task (`upgraded` / `unchanged` / `downgraded`) and evaluate with **3-class Macro-F1** and **Active-Shift Macro-F1** ($\frac{1}{2}(\text{F1}_{\text{up}} + \text{F1}_{\text{down}})$), reaching **`0.7301` Shift Macro-F1** (`G4a` ensemble).
+3. **Adapting Alturayeif et al. (2024 — StanceEval) to Editorial Reassessment:**
+   - We cast *Taḥrīr*'s revision relative to Ibn Ḥajar as a 3-class shift task (`upgraded` / `unchanged` / `downgraded`) and evaluate with **3-class Macro-F1** and **Active-Shift Macro-F1**, reaching **`0.7262` Shift Macro-F1** with `M3b` (`0.6410` Active MF1) and **`0.7301`** ensemble Shift MF1 with `G4d` (`G4a`: 5-seed mean `0.7204`, ens `0.7225`).
 
 4. **Extending Mahmoud et al. (2024) from Identity to Chronology-Checked Reliability:**
-   - Whereas Mahmoud et al. combine Sanad graphs with `AraBERT` for narrator *identification*, we pair 5-fold OOF `AraBERTv02` ESA representations with **ṭabaqah chronology pruning** (`chrono_pruned`: $\Delta\text{ṭabaqah} \le -2$, removing `4,647` noisy edges) and **directional edge-conditioned `GATv2`** (`Teacher → Student` + `Student → Teacher` corroboration) in a **Text-Classification-informed GNN (TC-GNN)** for narrator *reliability enrichment*.
+   - Whereas Mahmoud et al. combine Sanad graphs with `AraBERT` for narrator *identification*, we pair 5-fold OOF `AraBERTv02` ESA representations with **ṭabaqah chronology pruning** (`chrono_pruned`: $\Delta\text{ṭabaqah} \le -2$, removing `4,647` noisy edges: `42,011 → 37,364`) and **directional edge-conditioned `GATv2`** in a **Text-Classification-informed GNN (TC-GNN)**. Crucially, multi-hop message passing showed **no consistent advantage** over the text anchor (`G0`) or the 1-hop structural-feature MLP (`G2b`), reflecting strong 12-rank heterophily (`edge = 0.2725`, `class = 0.0474`).
 
-5. **Validating Zeng et al. (2024)'s Multi-View Similarity Insight on Sparse Historians:**
-   - Because `34.2%` of core narrators are isolated in pure Sanad chains, adding Zeng et al.'s **Semantic kNN (`k=8`) view (`G4c`)** reduces 5-seed Rank MAE variance (`0.0124 → 0.0017`) and significantly boosts Binary Accuracy over Stage 2 (`0.9063`, `p = 0.009`), while keeping pure historical edges (`G4a`) cleanly separated for interpretability.
+5. **Testing Zeng et al. (2024)'s Multi-View Similarity Insight on Sparse Historians:**
+   - Adding Zeng et al.'s **Semantic kNN (`k=8`) view (`G4c`)** reduces 5-seed Rank MAE variance (`0.0125 → 0.0038`) and yields ensemble `BinAcc = 0.9090` (`p = 0.030` vs. `G0`, exploratory), while still not outperforming `G2b` on Rank MAE (`0.6699` vs. `0.6537`).

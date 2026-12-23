@@ -1,5 +1,7 @@
 # Stage 3 Methodology: TC-GNN Graph Enrichment & Controlled Ablation (`taqrib-oriented` v2)
 
+> **Historical Archive Notice:** This document preserves the pre-freeze `v2` (`N = 7,258`, `test = 1,089`) Stage 3 methodology and historical metrics. For the canonical **Max-Defence** scope (`Configuration D`, `linear_v1`, `E₁` off, `N = 7,209`, `test = 1,077`) and governing numbers, refer to [MAX_DEFENCE_PROTOCOL.md](../research_protocol/MAX_DEFENCE_PROTOCOL.md), [MAX_DEFENCE_FREEZE_2026_12_18.md](../results/MAX_DEFENCE_FREEZE_2026_12_18.md), and [STAGE3_RESULTS_SUMMARY_V3.md](../results/max_defence/stage3/STAGE3_RESULTS_SUMMARY_V3.md).
+
 - **Script:** [run_stage3_tc_gnn_benchmarks_v2.py](../experiments/run_stage3_tc_gnn_benchmarks_v2.py)
 - **Results:** [STAGE3_RESULTS_SUMMARY_V2.md](../results/stage3_tc_gnn_benchmarks_v2_2026-11-20/STAGE3_RESULTS_SUMMARY_V2.md) | [STAGE3_SUBGROUP_AND_SIGNIFICANCE_V2.csv](../results/stage3_tc_gnn_benchmarks_v2_2026-11-20/STAGE3_SUBGROUP_AND_SIGNIFICANCE_V2.csv)
 - **Final Deliverable:** [FINAL_TWO_SCORE_RIJAL_REPRESENTATION_8827.csv](../results/stage3_tc_gnn_benchmarks_v2_2026-11-20/FINAL_TWO_SCORE_RIJAL_REPRESENTATION_8827.csv)

@@ -1,5 +1,7 @@
 # Stage 1 & Stage 2 Methodology (`taqrib-oriented` v2)
 
+> **Historical Archive Notice:** This document preserves the pre-freeze `v2` (`N = 7,258`, `test = 1,089`) pipeline methodology and historical metrics. For the canonical **Max-Defence** scope (`Configuration D`, `linear_v1`, `E₁` off, `N = 7,209`, `test = 1,077`) and governing numbers, refer to [MAX_DEFENCE_PROTOCOL.md](../research_protocol/MAX_DEFENCE_PROTOCOL.md), [MAX_DEFENCE_FREEZE_2026_12_18.md](../results/MAX_DEFENCE_FREEZE_2026_12_18.md), and [STAGE2_RESULTS_SUMMARY_V3.md](../results/max_defence/stage2/STAGE2_RESULTS_SUMMARY_V3.md).
+
 This document specifies the exact implemented methodology, data pipelines, zero-leakage controls, evaluation metrics, and verified empirical outcomes for **Stage 1 (Corpus Alignment, Bilgin-Grounded Target Operationalization & Graph Construction)** and **Stage 2 (Evaluative Stance Analysis [ESA])** on `taqrib-oriented` (v2 frozen) and aligned for `taqrib-oriented-v2` (v3).
 
 ---

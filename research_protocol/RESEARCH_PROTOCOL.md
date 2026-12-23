@@ -1,5 +1,7 @@
 # Research Protocol
 
+> **Supersession / Precedence Notice (18 December 2026):** For canonical **Max-Defence** deliverables, this document is superseded by [MAX_DEFENCE_PROTOCOL.md](MAX_DEFENCE_PROTOCOL.md), [RESEARCH_NARRATIVE.md](RESEARCH_NARRATIVE.md), and [MAX_DEFENCE_FREEZE_2026_12_18.md](../results/MAX_DEFENCE_FREEZE_2026_12_18.md) (recorded in `DEC-012`). Earlier `hukm_v1`, `E₁` numeric adjustment, and *al-Kāshif* (`1616`) sections below are preserved as historical supplementary records.
+
 **Version:** 0.1 (initial working protocol)  
 **Status:** Draft — requires review and approval where changes affect approved FYP scope.
 

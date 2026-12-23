@@ -2,6 +2,17 @@
 
 This log records meaningful changes to the research workspace and methodology. It is not a substitute for Git history.
 
+## 2026-12-23 — Repository documentation reconciliation onto Max-Defence freeze
+
+- Fast-forwarded local `max-defence` to `origin/frozen-max-defence-2026-12-18` (`f5ea7217d`) to include `MAX_DEFENCE_PROTOCOL.md`, `RESEARCH_NARRATIVE.md`, and `MAX_DEFENCE_FREEZE_2026_12_18.md`.
+- Reconciled `README.md`, `governance/DECISION_LOG.md` (`DEC-012`), `research_protocol/RESEARCH_PROTOCOL.md`, `notes/` (`README.md`, `THESIS_MAPPING.md`, `RESULTS_AND_DISCUSSION_DRAFT.md`, `METHODOLOGY_AND_VIVA_DEFENSE.md`, `FLAGSHIP_LITERATURE_SYNTHESIS.md`, and archive banners on `STAGE1_AND_STAGE2_METHODOLOGY.md` / `STAGE3_TC_GNN_METHODOLOGY.md`), and `thesis/narrative_mvp/README.md` onto the canonical Max-Defence freeze without altering code, data, manifests, or frozen result artifacts.
+
+## 2026-12-18 — Max-Defence canonical freeze (`902a4db` / `f5ea7217d`)
+
+- Designated audited **Configuration D** (`linear_v1`, `E₁` off; `results/max_defence_e1_audit/D/LAYERED_SCORES_WIDE_V3.csv`) as the canonical dataset for Max-Defence deliverables.
+- Executed standalone *Taqrīb–Taḥrīr* core evaluation (`results/max_defence/CORE_SUMMARY.json`) and fresh Max-Defence Stage 2 (`MPS`) and Stage 3 (5-seed CPU `mps_native`) runs under `results/max_defence/stage2/` and `results/max_defence/stage3/`.
+- Locked `research_protocol/MAX_DEFENCE_PROTOCOL.md`, `research_protocol/RESEARCH_NARRATIVE.md`, and `results/MAX_DEFENCE_FREEZE_2026_12_18.md` (with revised `PO1–PO3` awaiting supervisor confirmation; `hukm_v1`, `E₁`, and *al-Kāshif* retained as historical supplementary archives).
+
 ## 2026-11-29 — Provisional methodology simplification (`taqrib-oriented-v2`)
 
 - Added DEC-011 and `RESEARCH_PROTOCOL.md` §5.4 to make the thesis core a compact comparison of the Stage 2 AraBERTv02 ESA anchor, the simple graph-feature MLP, and the predesignated directed TC-GNN.

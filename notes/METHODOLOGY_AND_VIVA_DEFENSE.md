@@ -1,5 +1,7 @@
 # Methodology Framing & Viva Defense Notes (`taqrib-oriented`)
 
+> **Max-Defence Scope Note:** For frozen Max-Defence deliverables ([MAX_DEFENCE_PROTOCOL.md](../research_protocol/MAX_DEFENCE_PROTOCOL.md), [RESEARCH_NARRATIVE.md](../research_protocol/RESEARCH_NARRATIVE.md)), core claims rest strictly on *Taqrīb* (`3076`) and *Taḥrīr* (`8246`) under **Configuration D** (`linear_v1`, `E₁` off). Section 4 (*al-Kāshif* `DEC-010`) is retained as historical supplementary reference only.
+
 ## 1. "Did You Annotate the Dataset Yourself?" (Label Provenance Defense)
 
 **Short Answer:** **No.** Neither the *Taqrīb* baseline ranks nor the *Taḥrīr* verdict labels are manually invented or subjectively annotated by us.
@@ -48,4 +50,31 @@ When validating against al-Dhahabī's *al-Kāshif* (`1616`), bare passive **`و�
 
 1. **Classical *Jarḥ wa Taʿdīl* Grounds:** Per *Muqaddimat al-Kāshif* (Part 1, p. 29) and Ibn Ḥajar's *Taqrīb* methodology, unattributed passive *wuththiqa* typically signals lenient/solitary documentation (often Ibn Ḥibbān's *al-Thiqāt*) without corroborated confirmation from major early critics, matching Ibn Ḥajar's Rank 6 (*maqbūl*) rather than unconditional *thiqah*.
 2. **Methodological Conservatism (CS / Label-Hygiene Defense):** Treating an ambiguous passive tag as equal to unequivocal *thiqah* would over-promote uncertain ground-truth labels (contrary to `RESEARCH_PROTOCOL.md` §7). Conservatively placing bare *wuththiqa* in the intermediate Tier 1 avoids optimistic ceiling inflation while keeping the full alternative inspectable via `--wuththiqa-policy thiqah`.
+
+---
+
+## 5. Max-Defence Examiner Stress-Test Q&A
+
+Concise, evidence-backed answers to the five highest-probability viva questions on the canonical Max-Defence freeze ([MAX_DEFENCE_PROTOCOL.md](../research_protocol/MAX_DEFENCE_PROTOCOL.md), [MAX_DEFENCE_FREEZE_2026_12_18.md](../results/MAX_DEFENCE_FREEZE_2026_12_18.md)).
+
+### Q1 — "Is Stage 2 really Evaluative Stance Analysis (ESA), or just predicting *Taḥrīr*'s editorial shift?"
+- **Direct answer:** Operationally, Stage 2 is **text-based prediction of *Taḥrīr* editorial outcomes/revisions** (`upgraded / unchanged / downgraded` and ordinal rank) using *Taqrīb* text and metadata — *not* an independently annotated universal classifier of classical Arabic critic stance.
+- **Why keep the ESA term:** It distinguishes domain-specific scholarly evaluation modelling from generic social-media sentiment polarity (`M3a` CAMeLBERT sentiment achieves `0.6963` Shift MF1 / `0.7189` MAE vs. `M3b` AraBERT `0.7262` / `0.6597`), while matching the approved thesis title family (`DEC-001`, `DEC-012`).
+
+### Q2 — "Metadata-only Random Forest (`M1c`) gets `71.66%` Shift F1 and AraBERT (`M3b`) gets `72.62%` — did the Arabic text actually matter?"
+- **Direct answer (paired bootstrap, $B = 2{,}000$, on [STAGE2_TEST_PREDICTIONS_V3.csv](../results/max_defence/stage2/STAGE2_TEST_PREDICTIONS_V3.csv), `N = 1,077`, exploratory fixed split):**
+  - On 3-class `Shift Macro-F1`, the `+0.96 pp` margin over metadata-only `M1c` (`0.7262` vs. `0.7166`) is **not statistically significant** (`95% CI [-0.0152, +0.0341]`, `p = 0.4460`), whereas `M3b` *does* significantly beat TF-IDF `M2b` (`0.7262` vs. `0.6917`, `Δ = +0.0345`, `CI [+0.0054, +0.0621]`, `p = 0.0160`).
+  - Where AraBERT clearly beats metadata-only `M1c` is **ordinal rank calibration**: `Rank MAE` improves from `0.7097` to `0.6597` (`Δ = -0.0499`, `CI [-0.0789, -0.0187]`, `p = 0.0010`) and `QWK` rises from `0.8784` to `0.8892` (`Δ = +0.0109`, `CI [+0.0004, +0.0213]`, `p = 0.0470`).
+  - Most decisively, on the **`observed_first_grade` slice (`N = 211`)** where Ibn Ḥajar abstained (`rank_B` absent), metadata-only `M1c` collapses (`BinAcc = 0.4739`, `3T-MF1 = 0.1607`, `Exact = 0.0000`, `MAE = 4.5486`), while AraBERT recovers substantial textual signal (`M3b`: `BinAcc = 0.6730`, `3T-MF1 = 0.3505`, `MAE = 1.9893`; `M3c`: `BinAcc = 0.6967`, `3T-MF1 = 0.3998`, `Exact = 0.1896`).
+
+### Q3 — "Why did `G2a_Sem_Plus_SanadStruct_HistGBDT` collapse to `Rank MAE = 1.4331` in Stage 3 while getting `Shift MF1 = 0.7209`?"
+- **Direct answer:** Architectural loss mismatch, not a data bug. In [run_stage3_tc_gnn_benchmarks_v3.py](../experiments/run_stage3_tc_gnn_benchmarks_v3.py), `G2a` fits a separate **unordered 12-class `HistGradientBoostingClassifier`** (`max_iter=250`, cross-entropy only, **no ordinal `SmoothL1` penalty**) on 112-dim dense features (`X_meta + X_sem + X_struct`), which overfits into near-one-hot probabilities (`795 / 1,077` test predictions collapse to exact integers vs. `32 / 1,077` for `G2b`, with `242 / 1,077` errors > 2 ranks; deterministic binning yields `std = 0.0` across seeds). Its separate 3-class shift head has only 3 balanced classes (`Shift MF1 = 0.7209`). That is why **`G2b_Sem_Plus_SanadStruct_MLP`** (sharing the exact same dual-head `CE + 0.35 SmoothL1` ordinal loss as `G4a–G4d`) is the fair 1-hop structural baseline (`MAE = 0.6552±0.0022`).
+
+### Q4 — "Why does the dataset have `7,210` descriptive paired comparisons but `7,209` rows in the clean model cohort (`5,046 + 1,086 + 1,077`)?"
+- **Direct answer:** The exact 1-row difference is **`S3076-P545-C001-E6868` (Muqātil b. Sulaymān)**. When the frozen `v2` splits were generated, `E6868` was unranked (`excluded_unranked`). In `v3` (`build_layered_scores_v3.py`), `E6868` was resolved to Rank 12 (`observed_agreement`, `rank_B = 12`, `rank_E2 = 12`), bringing total descriptive pairs to `7,210`, while preserving the frozen split assignments (`excluded_unranked`) so train/val/test membership never drifted.
+
+### Q5 — "What about the 0–100 scale, test-set reuse, and `DEC-008` Shamela corpus files?"
+- **0–100 scale (`linear_v1`):** Retain the 12-rank ordinal scale as primary; state explicitly that $S(r) = 100(12 - r) / 11$ is an equal-interval modelling convention, not a calibrated probability or measured historical distance.
+- **Previously inspected test split:** Frame all test-split comparisons explicitly as **exploratory** on a fixed split (`DEC-011`, `DEC-012`); confirmatory generalization claims require an untouched evaluation cohort.
+- **Shamela corpus licensing (`DEC-008`):** `data/1_raw/Shamela4_Full_DB/` currently tracks `37` files (`~107 MB` across 9 *rijāl* books, including modern critical editions such as *Taḥrīr* 1997 and *Tahdhīb al-Kamāl*). Keep the repository **private** until `DEC-008` is resolved; before any public release, untrack raw Shamela files (`git rm -r --cached` + history filter on explicit approval) and retain only acquisition instructions + SHA-256 checksums.
 
